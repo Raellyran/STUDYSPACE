@@ -547,3 +547,237 @@ button:hover {
         font-size: 23px;
     }
 }
+/* ===== LOGIN & SIGN UP ===== */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(146, 43, 255, 0.15);
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: var(--neon);
+    margin-bottom: 8px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.auth-tabs button {
+    flex: 1;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.auth-tabs button.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 8px rgba(199, 125, 255, 0.25);
+}
+
+.auth-card input::placeholder {
+    color: var(--muted);
+}
+
+.auth-card form button {
+    padding: 13px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-card form button:hover {
+    background: var(--neon);
+    color: var(--bg);
+}
+
+#authMessage {
+    margin-top: 15px;
+    color: var(--neon);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+
+#logoutButton {
+    width: 100%;
+    padding: 11px;
+    margin-top: 15px;
+    background: transparent;
+    color: #ff6b8a;
+    border: 1px solid #ff6b8a;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#logoutButton:hover {
+    background: #ff6b8a;
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 22px;
+    }
+}
+#logoutButton {
+    width: 100%;
+    padding: 11px;
+    margin-top: 15px;
+    background: transparent;
+    color: #ff6b8a;
+    border: 1px solid #ff6b8a;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#logoutButton:hover {
+    background: #ff6b8a;
+    color: white;
+}
+/* TEACHER DASHBOARD */
+
+#teacherDashboard {
+    min-height: 100vh;
+}
+
+#teacherDashboard .main-content {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+#teacherDashboard .main-content section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+    color: var(--text);
+}
+
+#teacherDashboard .main-content section h2 {
+    color: var(--neon);
+}
+
+#teacherDashboard .main-content section p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+#teacherLogoutButton {
+    display: block;
+    width: 85%;
+    margin: 25px auto;
+    padding: 12px;
+    background: #d9365c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#teacherLogoutButton:hover {
+    background: #b92749;
+}
+
+@media (max-width: 768px) {
+    #teacherDashboard .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+/* ADMIN USER MANAGEMENT */
+
+#adminPanel {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px;
+}
+
+#adminPanel h2 {
+    color: var(--neon);
+}
+
+#adminPanel p {
+    color: var(--muted);
+}
+
+#adminUsersList > div {
+    background: var(--card);
+}
+
+#adminUsersList select {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+#adminUsersList button {
+    padding: 10px 18px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}

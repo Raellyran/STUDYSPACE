@@ -1,7 +1,122 @@
-// Task Manager
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+import {
+    auth,
+    db,
+    onAuthStateChanged,
+    doc,
+    getDoc,
+    setDoc
+} from "./firebase.js";
 
-displayTasks();
+// Current User
+let currentUser = null;
+let dataLoaded = false;
+
+// Default Data
+let tasks = [];
+let notes = [];
+let schedules = [];
+
+let profile = {
+    name: "Student Name",
+    studentID: "Your ID",
+    university: "Your University",
+    major: "Your Major",
+    picture: ""
+};
+
+
+// Firebase Data Reference
+function getDataReference() {
+    return doc(db, "users", currentUser.uid, "data", "studyspace");
+}
+
+
+// Save Data to Firebase
+async function saveData() {
+    if (!currentUser || !dataLoaded) {
+        return;
+    }
+
+    try {
+        await setDoc(getDataReference(), {
+            tasks: tasks,
+            notes: notes,
+            schedules: schedules,
+            profile: profile
+        });
+
+    } catch (error) {
+        console.log("Save error:", error);
+        alert("Unable to save data. Please try again.");
+    }
+}
+
+
+// Load Data from Firebase
+async function loadData() {
+    try {
+        let document = await getDoc(getDataReference());
+
+        if (document.exists()) {
+            let data = document.data();
+
+            tasks = data.tasks || [];
+            notes = data.notes || [];
+            schedules = data.schedules || [];
+
+            if (data.profile) {
+                profile = data.profile;
+            }
+
+        } else {
+            tasks = [];
+            notes = [];
+            schedules = [];
+        }
+
+        dataLoaded = true;
+
+        displayTasks();
+        displayNotes();
+        displaySchedules();
+        displayProfile();
+
+    } catch (error) {
+        console.log("Load error:", error);
+        alert("Unable to load your data. Please try again.");
+    }
+}
+
+
+// Authentication State
+onAuthStateChanged(auth, async function(user) {
+    if (user) {
+        currentUser = user;
+        dataLoaded = false;
+        await loadData();
+
+    } else {
+        currentUser = null;
+        dataLoaded = false;
+
+        tasks = [];
+        notes = [];
+        schedules = [];
+
+        profile = {
+            name: "Student Name",
+            studentID: "Your ID",
+            university: "Your University",
+            major: "Your Major",
+            picture: ""
+        };
+    }
+});
+
+
+// ==============================
+// TASK MANAGER
+// ==============================
 
 function addTask() {
     let input = document.getElementById("taskInput");
@@ -17,17 +132,16 @@ function addTask() {
         completed: false
     });
 
-    saveTasks();
+    saveData();
     displayTasks();
     input.value = "";
 }
 
-function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-}
-
 function displayTasks() {
     let taskList = document.getElementById("taskList");
+
+    if (!taskList) return;
+
     taskList.innerHTML = "";
 
     tasks.forEach(function(task, index) {
@@ -46,7 +160,7 @@ function displayTasks() {
 
         checkbox.onchange = function() {
             tasks[index].completed = checkbox.checked;
-            saveTasks();
+            saveData();
             displayTasks();
         };
 
@@ -55,13 +169,14 @@ function displayTasks() {
 
         button.onclick = function() {
             tasks.splice(index, 1);
-            saveTasks();
+            saveData();
             displayTasks();
         };
 
         li.appendChild(checkbox);
         li.appendChild(span);
         li.appendChild(button);
+
         taskList.appendChild(li);
     });
 
@@ -79,8 +194,7 @@ function updateStats() {
 
     document.getElementById("totalTasks").textContent =
         total + " Tasks";
-
-    document.getElementById("completedTasks").textContent =
+document.getElementById("completedTasks").textContent =
         completed + " Tasks";
 
     document.getElementById("remainingTasks").textContent =
@@ -88,7 +202,10 @@ function updateStats() {
 }
 
 
-// Study Timer
+// ==============================
+// STUDY TIMER
+// ==============================
+
 let timeLeft = 25 * 60;
 let timerInterval = null;
 
@@ -132,10 +249,9 @@ function resetTimer() {
 updateTimerDisplay();
 
 
-// My Notes
-let notes = JSON.parse(localStorage.getItem("notes")) || [];
-
-displayNotes();
+// ==============================
+// MY NOTES
+// ==============================
 
 function addNote() {
     let input = document.getElementById("noteInput");
@@ -147,17 +263,18 @@ function addNote() {
     }
 
     notes.push(note);
-    saveNotes();
-    displayNotes();
-    input.value = "";
-}
 
-function saveNotes() {
-    localStorage.setItem("notes", JSON.stringify(notes));
+    saveData();
+    displayNotes();
+
+    input.value = "";
 }
 
 function displayNotes() {
     let notesList = document.getElementById("notesList");
+
+    if (!notesList) return;
+
     notesList.innerHTML = "";
 
     notes.forEach(function(note, index) {
@@ -171,19 +288,21 @@ function displayNotes() {
 
         button.onclick = function() {
             notes.splice(index, 1);
-            saveNotes();
+            saveData();
             displayNotes();
         };
 
         div.appendChild(p);
         div.appendChild(button);
+
         notesList.appendChild(div);
     });
 }
-// Calendar
-let schedules = JSON.parse(localStorage.getItem("schedules")) || [];
 
-displaySchedules();
+
+// ==============================
+// CALENDAR
+// ==============================
 
 function addSchedule() {
     let dateInput = document.getElementById("scheduleDate");
@@ -202,17 +321,17 @@ function addSchedule() {
         name: schedule
     });
 
-    saveSchedules();
+    saveData();
     displaySchedules();
-    scheduleInput.value = "";
-}
 
-function saveSchedules() {
-    localStorage.setItem("schedules", JSON.stringify(schedules));
+    scheduleInput.value = "";
 }
 
 function displaySchedules() {
     let scheduleList = document.getElementById("scheduleList");
+
+    if (!scheduleList) return;
+
     scheduleList.innerHTML = "";
 
     schedules.forEach(function(item, index) {
@@ -226,18 +345,22 @@ function displaySchedules() {
 
         button.onclick = function() {
             schedules.splice(index, 1);
-            saveSchedules();
+            saveData();
             displaySchedules();
         };
 
         div.appendChild(p);
         div.appendChild(button);
+
         scheduleList.appendChild(div);
     });
 }
 
 
-// Break Timer
+// ==============================
+// BREAK TIMER
+// ==============================
+
 let breakTimeLeft = 5 * 60;
 let breakInterval = null;
 
@@ -254,8 +377,7 @@ function startBreak() {
     if (breakInterval !== null) {
         return;
     }
-
-    breakInterval = setInterval(function() {
+breakInterval = setInterval(function() {
         if (breakTimeLeft > 0) {
             breakTimeLeft--;
             updateBreakDisplay();
@@ -281,7 +403,10 @@ function resetBreak() {
 updateBreakDisplay();
 
 
-// Sidebar Active Link
+// ==============================
+// SIDEBAR ACTIVE LINK
+// ==============================
+
 let sidebarLinks = document.querySelectorAll(".sidebar a");
 
 sidebarLinks.forEach(function(link) {
@@ -295,20 +420,16 @@ sidebarLinks.forEach(function(link) {
 });
 
 
-// Edit Profile
-let profile = JSON.parse(localStorage.getItem("profile")) || {
-    name: "Student Name",
-    studentID: "Your ID",
-    university: "Your University",
-    major: "Your Major",
-    picture: ""
-};
-
-displayProfile();
+// ==============================
+// EDIT PROFILE
+// ==============================
 
 function displayProfile() {
-    document.querySelector(".profile-info h3").textContent =
-        profile.name;
+    let profileName = document.querySelector(".profile-info h3");
+
+    if (!profileName) return;
+
+    profileName.textContent = profile.name;
 
     let profileDetails = document.querySelectorAll(".profile-info p");
 
@@ -326,6 +447,7 @@ function displayProfile() {
         img.alt = "Profile Picture";
 
         avatar.appendChild(img);
+
     } else {
         avatar.textContent = profile.name.charAt(0).toUpperCase();
     }
@@ -339,15 +461,19 @@ function editProfile() {
     }
 
     let studentID = prompt("Enter your Student ID:", profile.studentID);
+
     if (studentID === null) {
         return;
     }
 
     let university = prompt("Enter your University:", profile.university);
+
     if (university === null) {
         return;
     }
-let major = prompt("Enter your Major:", profile.major);
+
+    let major = prompt("Enter your Major:", profile.major);
+
     if (major === null) {
         return;
     }
@@ -357,13 +483,15 @@ let major = prompt("Enter your Major:", profile.major);
     profile.university = university.trim();
     profile.major = major.trim();
 
-    localStorage.setItem("profile", JSON.stringify(profile));
-
+    saveData();
     displayProfile();
 }
 
 
-// Change Profile Picture
+// ==============================
+// CHANGE PROFILE PICTURE
+// ==============================
+
 function changeProfilePicture() {
     let input = document.getElementById("profileImageInput");
     let file = input.files[0];
@@ -383,14 +511,30 @@ function changeProfilePicture() {
     reader.onload = function() {
         profile.picture = reader.result;
 
-        try {
-            localStorage.setItem("profile", JSON.stringify(profile));
-            displayProfile();
-        } catch (error) {
-            alert("Image is too large. Please choose a smaller image.");
-            profile.picture = "";
-        }
+        saveData();
+        displayProfile();
     };
 
     reader.readAsDataURL(file);
 }
+
+
+// ==============================
+// MAKE FUNCTIONS AVAILABLE TO HTML
+// ==============================
+
+window.addTask = addTask;
+window.startTimer = startTimer;
+window.pauseTimer = pauseTimer;
+window.resetTimer = resetTimer;
+
+window.addNote = addNote;
+
+window.addSchedule = addSchedule;
+
+window.startBreak = startBreak;
+window.pauseBreak = pauseBreak;
+window.resetBreak = resetBreak;
+
+window.editProfile = editProfile;
+window.changeProfilePicture = changeProfilePicture;
