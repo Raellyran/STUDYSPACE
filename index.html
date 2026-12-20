@@ -1,0 +1,178 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>STUDYSPACE</title> 
+    <link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+ 
+    <!-- Sidebar --> 
+    <div class="sidebar"> 
+        <h2>STUDYSPACE</h2> 
+ 
+        <ul> 
+            <li><a href="#dashboard">Dashboard</a></li> 
+            <li><a href="#profile">My Profile</a></li> 
+            <li><a href="#tasks">My Tasks</a></li> 
+            <li><a href="#study-timer">Study Timer</a></li> 
+            <li><a href="#notes">My Notes</a></li> 
+            <li><a href="#calendar">Calendar</a></li> 
+            <li><a href="#break-timer">Break Timer</a></li> 
+        </ul> 
+    </div> 
+ 
+    <!-- Main Content --> 
+    <div class="main-content"> 
+ 
+        <header> 
+            <h1>Welcome Back!</h1> 
+            <p>Let's make today productive.</p> 
+        </header> 
+ 
+        <!-- My Profile --> 
+        <section class="profile-section" id="profile"> 
+            <h2>My Profile</h2> 
+ 
+            <div class="profile-card"> 
+ 
+                <div class="profile-avatar" id="profileAvatar"> 
+                    S 
+                </div> 
+ 
+                <div class="profile-info"> 
+                    <h3>Student Name</h3> 
+                    <p>Student ID: Your ID</p> 
+                    <p>University: Your University</p> 
+                    <p>Major: Your Major</p> 
+ 
+                    <input 
+                        type="file" 
+                        id="profileImageInput" 
+                        accept="image/*" 
+                        onchange="changeProfilePicture()" 
+                    > 
+ 
+                    <button onclick="editProfile()">Edit Profile</button> 
+                </div> 
+ 
+            </div> 
+        </section> 
+        <!-- Dashboard Welcome Banner -->
+<section class="welcome-banner">
+    <div class="welcome-text">
+        <span class="welcome-label">YOUR PERSONAL STUDY SPACE</span>
+        <h2>Welcome to STUDYSPACE</h2>
+        <p>Stay focused, manage your tasks, and make every study session count.</p>
+
+        <div class="welcome-actions">
+            <a href="#tasks">Manage Tasks</a>
+            <a href="#study-timer">Start Studying</a>
+        </div>
+    </div>
+
+    <div class="welcome-icon">✦</div>
+</section>
+        <!-- Dashboard Cards --> 
+        <div class="dashboard-cards" id="dashboard"> 
+ 
+            <div class="card"> 
+                <h3>Today's Tasks</h3> 
+                <p id="totalTasks">0 Tasks</p> 
+            </div> 
+ 
+            <div class="card"> 
+                <h3>Completed</h3> 
+                <p id="completedTasks">0 Tasks</p> 
+            </div> 
+ 
+            <div class="card"> 
+                <h3>Remaining</h3> 
+                <p id="remainingTasks">0 Tasks</p> 
+            </div> 
+ 
+        </div> 
+ 
+        <!-- Task Manager --> 
+        <section class="task-section" id="tasks"> 
+            <h2>My Tasks</h2> 
+ 
+            <div class="task-input"> 
+                <input type="text" id="taskInput" 
+                placeholder="Enter your task..."> 
+ 
+                <button onclick="addTask()">Add Task</button> 
+            </div> 
+ 
+            <ul id="taskList"></ul> 
+        </section> 
+ 
+        <!-- Study Timer --> 
+        <section class="timer-section" id="study-timer"> 
+            <h2>Study Timer</h2> 
+ 
+            <div class="timer-display" id="timer"> 
+                25:00 
+            </div> 
+ 
+            <div class="timer-buttons"> 
+                <button onclick="startTimer()">Start</button> 
+                <button onclick="pauseTimer()">Pause</button> 
+                <button onclick="resetTimer()">Reset</button> 
+            </div> 
+        </section> 
+ 
+        <!-- Break Timer --> 
+        <section class="break-section" id="break-timer"> 
+            <h2>Break Timer</h2> 
+ 
+            <div class="break-display" id="breakTimer"> 
+                05:00 
+            </div> 
+ 
+            <div class="break-buttons"> 
+                <button onclick="startBreak()">Start</button> 
+                <button onclick="pauseBreak()">Pause</button> 
+                <button onclick="resetBreak()">Reset</button> 
+            </div> 
+        </section> 
+ 
+        <!-- My Notes --> 
+        <section class="notes-section" id="notes">
+<h2>My Notes</h2> 
+ 
+            <textarea 
+                id="noteInput" 
+                placeholder="Write your notes here..." 
+            ></textarea> 
+ 
+            <button onclick="addNote()">Save Note</button> 
+ 
+            <div id="notesList"></div> 
+        </section> 
+<!-- Calendar --> 
+        <section class="calendar-section" id="calendar"> 
+            <h2>Study Calendar</h2> 
+ 
+            <div class="calendar-input"> 
+                <input type="date" id="scheduleDate"> 
+ 
+                <input 
+                    type="text" 
+                    id="scheduleInput" 
+                    placeholder="Enter your study schedule..." 
+                > 
+ 
+                <button onclick="addSchedule()">Add Schedule</button> 
+            </div> 
+ 
+            <div id="scheduleList"></div> 
+        </section> 
+ 
+    </div> 
+ 
+    <script src="script.js"></script> 
+ 
+</body> 
+</html>
